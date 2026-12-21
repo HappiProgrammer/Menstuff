@@ -11,7 +11,11 @@ const db = require('./db/users');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const YOUTUBE_API_KEY = process.env.YOUTUBE_API_KEY || '';
-const JWT_SECRET = process.env.JWT_SECRET || 'sonder_jwt_secret_dev_key_2026_x89f';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  console.error('[FATAL] JWT_SECRET environment variable is not set. Set it in your .env file or deployment config. Refusing to start.');
+  process.exit(1);
+}
 
 // Security: Disable Express fingerprinting
 app.disable('x-powered-by');
