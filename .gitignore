@@ -14,11 +14,9 @@ pnpm-debug.log*
 !.env.example
 
 # ─── Runtime user data ─────────────────────────────────────────────────────
-# data/ contains live user accounts, password hashes, messages, etc.
-# It must NOT be committed. See data/README.md for local setup instructions.
-data/
-!data/.gitkeep
-!data/README.md
+# data/*.json contains live user accounts, password hashes, messages, etc.
+# These must NOT be committed. See data/README.md for local setup instructions.
+data/*.json
 
 # ─── Build / coverage outputs ──────────────────────────────────────────────
 dist/
