@@ -44,3 +44,7 @@ test/
 # Temp secret staging file — never commit
 .jwt_secret_temp
 
+
+# Local scripts with secrets
+scripts/
+
