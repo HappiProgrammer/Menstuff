@@ -431,6 +431,7 @@ app.get('/api/auth/me', authenticateToken, (req, res) => {
 app.post('/api/auth/logout', (req, res) => {
   res.clearCookie('token', {
     httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax'
   });
   return res.json({ success: true, message: 'Logged out successfully.' });
@@ -1130,12 +1131,12 @@ app.get('/favicon.svg', (req, res) => {
 });
 
 app.get('/favicon.ico', (req, res) => {
-  res.type('image/svg+xml');
+  res.type('image/x-icon');
   res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
 });
 
 app.get('/favicon.png', (req, res) => {
-  res.type('image/svg+xml');
+  res.type('image/png');
   res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
 });
 
@@ -1202,4 +1203,5 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
 
