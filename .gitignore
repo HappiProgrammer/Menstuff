@@ -37,3 +37,6 @@ desktop.ini
 *.swp
 *.swo
 *~
+
+# Local test scripts
+test/
