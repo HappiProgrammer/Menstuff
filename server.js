@@ -231,6 +231,18 @@ app.use(express.static(path.join(__dirname, 'public'), {
 // In-memory cache for API quota conservation (1 hour TTL)
 const cache = new Map();
 const CACHE_TTL_MS = 60 * 60 * 1000;
+const CACHE_MAX_SIZE = 50; // prevent unbounded memory growth in serverless
+
+// Periodic cache eviction — purge expired entries every 30 minutes
+const cacheEvictionInterval = setInterval(() => {
+  const now = Date.now();
+  for (const [key, entry] of cache.entries()) {
+    if (now - entry.timestamp > CACHE_TTL_MS) {
+      cache.delete(key);
+    }
+  }
+}, 30 * 60 * 1000);
+if (cacheEvictionInterval.unref) cacheEvictionInterval.unref();
 
 // Email validation regex (RFC 5322 standard compliance)
 const EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
@@ -483,6 +495,10 @@ app.get('/api/youtube-search', (req, res) => {
         }));
 
         cache.set(cacheKey, { timestamp: Date.now(), data: items });
+        // Evict oldest entry if cache exceeds max size
+        if (cache.size > CACHE_MAX_SIZE) {
+          cache.delete(cache.keys().next().value);
+        }
         res.json({ items, cached: false });
       } catch (err) {
         res.status(500).json({ error: 'Failed to parse YouTube API response' });
@@ -916,7 +932,11 @@ app.post('/api/messages/read', (req, res) => {
     if (!threadId) {
       return res.status(400).json({ error: 'threadId is required.' });
     }
-    const updated = messagesDb.markThreadAsRead(threadId);
+    const cleanThreadId = sanitizeText(String(threadId), 100);
+    if (!cleanThreadId) {
+      return res.status(400).json({ error: 'Invalid threadId.' });
+    }
+    const updated = messagesDb.markThreadAsRead(cleanThreadId);
     return res.json({ success: true, thread: updated });
   } catch (err) {
     console.error('Error marking thread as read:', err.message);
