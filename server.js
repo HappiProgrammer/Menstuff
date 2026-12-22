@@ -3,6 +3,7 @@
 const express = require('express');
 const https = require('https');
 const path = require('path');
+const crypto = require('crypto');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const cookieParser = require('cookie-parser');
@@ -130,6 +131,16 @@ app.use((req, res, next) => {
     ].join('; ')
   );
 
+  next();
+});
+
+// ══════════════════════════════════════════════════════════════════════
+// 3.5 REQUEST ID — Attach a unique ID to every request for log correlation
+// ══════════════════════════════════════════════════════════════════════
+app.use((req, res, next) => {
+  const requestId = crypto.randomBytes(8).toString('hex');
+  req.requestId = requestId;
+  res.setHeader('X-Request-ID', requestId);
   next();
 });
 
