@@ -40,3 +40,7 @@ desktop.ini
 
 # Local test scripts
 test/
+
+# Temp secret staging file — never commit
+.jwt_secret_temp
+
