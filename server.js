@@ -966,6 +966,9 @@ app.get('/api/reels', (req, res) => {
 app.post('/api/reels/:reelId/like', (req, res) => {
   try {
     const result = reelsDb.toggleLike(req.params.reelId);
+    if (!result.success) {
+      return res.status(404).json({ error: result.error || 'Reel not found.' });
+    }
     return res.json(result);
   } catch (err) {
     console.error('Error liking reel:', err.message);
@@ -977,6 +980,9 @@ app.post('/api/reels/:reelId/like', (req, res) => {
 app.post('/api/reels/:reelId/save', (req, res) => {
   try {
     const result = reelsDb.toggleSave(req.params.reelId);
+    if (!result.success) {
+      return res.status(404).json({ error: result.error || 'Reel not found.' });
+    }
     return res.json(result);
   } catch (err) {
     console.error('Error saving reel:', err.message);
