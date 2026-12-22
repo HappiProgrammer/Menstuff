@@ -148,7 +148,9 @@ function writeStories(stories) {
   memoryStories = stories;
   try {
     ensureDataStore();
-    fs.writeFileSync(STORIES_FILE, JSON.stringify(stories, null, 2), 'utf8');
+    const tempFile = STORIES_FILE + '.tmp';
+    fs.writeFileSync(tempFile, JSON.stringify(stories, null, 2), 'utf8');
+    fs.renameSync(tempFile, STORIES_FILE);
     return true;
   } catch (err) {
     return false;
