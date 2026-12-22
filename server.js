@@ -745,7 +745,8 @@ app.post('/api/contact', contentMutationLimiter, (req, res) => {
 
     const cleanName = (name && typeof name === 'string') ? sanitizeText(name, 100) : 'Anonymous';
     const cleanMsg = sanitizeText(message, 3000);
-    console.log(`[Contact Submission] From: ${cleanName} <${cleanEmail || 'no-email'}> | Msg: "${cleanMsg.substring(0, 60)}..."`);
+    // Log only timestamp — never log user email or message content in production
+    console.log(`[Contact] Submission received at ${new Date().toISOString()}`);
 
     return res.status(201).json({
       success: true,
@@ -893,10 +894,14 @@ app.post('/api/messages/send', contentMutationLimiter, (req, res) => {
     if (!threadId || !message) {
       return res.status(400).json({ error: 'threadId and message are required.' });
     }
+    const cleanThreadId = sanitizeText(String(threadId), 100);
+    if (!cleanThreadId) {
+      return res.status(400).json({ error: 'Invalid threadId.' });
+    }
     if (message.text && typeof message.text === 'string') {
       message.text = sanitizeText(message.text, 2000);
     }
-    const result = messagesDb.appendMessage(threadId, message);
+    const result = messagesDb.appendMessage(cleanThreadId, message);
     return res.status(201).json({ success: true, ...result, messageId: result.message?.id });
   } catch (err) {
     console.error('Error sending message:', err.message);
