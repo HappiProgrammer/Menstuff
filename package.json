@@ -9,7 +9,7 @@
     "lint": "node --check server.js db/users.js db/messages.js db/stories.js db/reels.js api/index.js"
   },
   "dependencies": {
-    "bcryptjs": "^2.4.3",
+    "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.6",
     "express": "^4.22.3",
     "jsonwebtoken": "^9.0.2",
