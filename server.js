@@ -1105,7 +1105,7 @@ app.get('/', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.get('/styles.css', (req, res) => {
@@ -1113,7 +1113,7 @@ app.get('/styles.css', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
-  res.sendFile(path.join(__dirname, 'styles.css'));
+  res.sendFile(path.join(__dirname, 'public', 'styles.css'));
 });
 
 app.get('/app.js', (req, res) => {
@@ -1121,47 +1121,47 @@ app.get('/app.js', (req, res) => {
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
   res.setHeader('Pragma', 'no-cache');
   res.setHeader('Expires', '0');
-  res.sendFile(path.join(__dirname, 'app.js'));
+  res.sendFile(path.join(__dirname, 'public', 'app.js'));
 });
 
 app.get('/favicon.svg', (req, res) => {
   res.type('image/svg+xml');
-  res.sendFile(path.join(__dirname, 'favicon.svg'));
+  res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
 });
 
 app.get('/favicon.ico', (req, res) => {
   res.type('image/svg+xml');
-  res.sendFile(path.join(__dirname, 'favicon.svg'));
+  res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
 });
 
 app.get('/favicon.png', (req, res) => {
   res.type('image/svg+xml');
-  res.sendFile(path.join(__dirname, 'favicon.svg'));
+  res.sendFile(path.join(__dirname, 'public', 'favicon.svg'));
 });
 
 app.get('/register-bg.jpg', (req, res) => {
   res.type('image/jpeg');
-  res.sendFile(path.join(__dirname, 'register-bg.jpg'));
+  res.sendFile(path.join(__dirname, 'public', 'register-bg.jpg'));
 });
 
 app.get('/register-hero.jpg', (req, res) => {
   res.type('image/jpeg');
-  res.sendFile(path.join(__dirname, 'register-hero.jpg'));
+  res.sendFile(path.join(__dirname, 'public', 'register-hero.jpg'));
 });
 
 app.get('/manifest.json', (req, res) => {
   res.type('application/manifest+json');
-  res.sendFile(path.join(__dirname, 'manifest.json'));
+  res.sendFile(path.join(__dirname, 'public', 'manifest.json'));
 });
 
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
-  res.sendFile(path.join(__dirname, 'robots.txt'));
+  res.sendFile(path.join(__dirname, 'public', 'robots.txt'));
 });
 
 app.get('/sitemap.xml', (req, res) => {
   res.type('application/xml');
-  res.sendFile(path.join(__dirname, 'sitemap.xml'));
+  res.sendFile(path.join(__dirname, 'public', 'sitemap.xml'));
 });
 
 // Wildcard fallback ONLY for SPA page routes (not for missing assets or API calls)
@@ -1169,7 +1169,7 @@ app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api') || req.path.includes('.')) {
     return next();
   }
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 // 404 handler for unmatched API routes
@@ -1202,3 +1202,4 @@ if (require.main === module) {
 }
 
 module.exports = app;
+
