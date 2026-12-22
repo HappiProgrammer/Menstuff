@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "lint": "node --check server.js db/users.js db/messages.js db/stories.js db/reels.js api/index.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
@@ -16,5 +17,11 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HappiProgrammer/Menstuff.git"
   }
 }
