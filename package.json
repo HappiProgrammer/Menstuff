@@ -13,7 +13,7 @@
     "cookie-parser": "^1.4.6",
     "express": "^4.22.3",
     "jsonwebtoken": "^9.0.2",
-    "object-inspect": "1.13.4"
+    "object-inspect": "1.14.0"
   },
   "engines": {
     "node": ">=18.0.0"
